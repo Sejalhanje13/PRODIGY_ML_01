@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>AI House Price Predictor</title>
+
+<style>
+
+body{
+font-family: 'Segoe UI';
+background: linear-gradient(135deg,#4facfe,#00f2fe);
+margin:0;
+padding:0;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:white;
+padding:40px;
+border-radius:15px;
+box-shadow:0 20px 40px rgba(0,0,0,0.2);
+width:420px;
+text-align:center;
+}
+
+h1{
+margin-bottom:20px;
+}
+
+input{
+width:90%;
+padding:12px;
+margin:8px;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:14px;
+}
+
+button{
+padding:12px 22px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:14px;
+margin:5px;
+}
+
+.predict-btn{
+background:#28a745;
+color:white;
+}
+
+.history-btn{
+background:#007bff;
+color:white;
+}
+
+.clear-btn{
+background:#dc3545;
+color:white;
+}
+
+.download-btn{
+background:#6f42c1;
+color:white;
+}
+
+button:hover{
+opacity:0.9;
+}
+
+table{
+margin-top:20px;
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:8px;
+border:1px solid #ddd;
+}
+
+th{
+background:#4CAF50;
+color:white;
+}
+
+#historySection{
+display:none;
+}
+
+</style>
+
+<script>
+
+function toggleHistory(){
+
+var section = document.getElementById("historySection");
+
+if(section.style.display === "none"){
+section.style.display="block";
+}else{
+section.style.display="none";
+}
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🏠 AI House Price Predictor</h1>
+
+<form action="/predict" method="post">
+
+<input type="number" name="area" placeholder="Total Area (sq ft)" required>
+
+<input type="number" name="bedrooms" placeholder="Bedrooms" required>
+
+<input type="number" name="bathrooms" placeholder="Bathrooms" required>
+
+<input type="number" name="age" placeholder="House Age" required>
+
+<br>
+
+<button class="predict-btn" type="submit">
+Predict Price
+</button>
+
+</form>
+
+<h2>{{ prediction_text }}</h2>
+
+<button class="history-btn" onclick="toggleHistory()">
+Show / Hide History
+</button>
+
+<br>
+
+<a href="/clear">
+<button class="clear-btn">
+Clear History
+</button>
+</a>
+
+<a href="/download">
+<button class="download-btn">
+Download CSV
+</button>
+</a>
+
+<div id="historySection">
+
+<h3>Prediction History</h3>
+
+<table>
+
+<tr>
+<th>Area</th>
+<th>Bedrooms</th>
+<th>Bathrooms</th>
+<th>Age</th>
+<th>Price</th>
+</tr>
+
+{% for row in history %}
+<tr>
+<td>{{ row.area }}</td>
+<td>{{ row.bedrooms }}</td>
+<td>{{ row.bathrooms }}</td>
+<td>{{ row.age }}</td>
+<td>{{ row.price }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+</body>
+</html>
