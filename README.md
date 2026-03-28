@@ -1,4 +1,4 @@
-# House Price Prediction Web App
+# House Price Prediction Web App using Machine Learning
 
 This project predicts house prices using Machine Learning and provides a web interface built with Flask.
 
